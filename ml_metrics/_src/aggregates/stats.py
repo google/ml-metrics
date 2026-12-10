@@ -397,7 +397,7 @@ class Mean(chainable.CallableMetric):
     return self._input_shape
 
   def merge(self, other: Self) -> None:
-    if np.all(np.isnan(other.mean)):
+    if np.all(np.isnan(other.mean)):  # pyrefly: ignore[no-matching-overload]
       return
     self._input_shape = self._input_shape or other.input_shape
     if other.input_shape and other.input_shape[1:] != self._input_shape[1:]:
@@ -441,14 +441,14 @@ class MeanAndVariance(Mean):
 
   @property
   def stddev(self) -> types.NumbersT:
-    return np.sqrt(self._var)
+    return np.sqrt(self._var)  # pyrefly: ignore[no-matching-overload]
 
   def merge(self, other: Self) -> None:
-    if np.all(np.isnan(other.var)):
+    if np.all(np.isnan(other.var)):  # pyrefly: ignore[no-matching-overload]
       return
     prev_mean, prev_count = np.copy(self._mean), np.copy(self._count)
     super().merge(other)
-    if np.all(np.isnan(self._var)):
+    if np.all(np.isnan(self._var)):  # pyrefly: ignore[no-matching-overload]
       self._var = other.var
       return
     # Reference
@@ -536,8 +536,8 @@ class MinMaxAndCount(chainable.CallableMetric):
 
   def merge(self, other: Self) -> None:
     self._count += other.count
-    self._min = np.minimum(self._min, other.min)
-    self._max = np.maximum(self._max, other.max)
+    self._min = np.minimum(self._min, other.min)  # pyrefly: ignore[bad-assignment]
+    self._max = np.maximum(self._max, other.max)  # pyrefly: ignore[bad-assignment]
 
   def result(self) -> Self:
     return self
@@ -801,7 +801,7 @@ class RRegression(chainable.CallableMetric):
       numerator = self.sum_xy
       denominator = np.sqrt(self.sum_xx * self.sum_yy)  # pyrefly: ignore[unsupported-operation]
 
-    return numerator / denominator
+    return numerator / denominator  # pyrefly: ignore[unsupported-operation]
 
 
 @telemetry.class_monitor(category=telemetry.CATEGORY.STATS)

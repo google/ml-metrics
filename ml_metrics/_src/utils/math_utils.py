@@ -80,7 +80,7 @@ def where(
 
 def nanadd(a: agg_types.NumbersT, b: agg_types.NumbersT) -> agg_types.NumbersT:
   """Returns element-wise a + b, but ignores NaN as 0 unless both are NaN."""
-  a_nan, b_nan = np.isnan(a), np.isnan(b)
+  a_nan, b_nan = np.isnan(a), np.isnan(b)  # pyrefly: ignore[no-matching-overload]
   result = where(a_nan, 0, a) + where(b_nan, 0, b)
   # Revovers the NaN values if both operands are NaNs.
   return where(a_nan & b_nan, np.nan, result)
