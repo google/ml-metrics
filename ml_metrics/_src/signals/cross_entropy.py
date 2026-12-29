@@ -49,7 +49,7 @@ def binary_cross_entropy(
   """
   _check_y_true_contains_only_0_and_1(y_true)
 
-  return -np.mean(y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))  # pyrefly: ignore[unsupported-operation]
+  return -np.mean(y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))  # pyrefly: ignore[no-matching-overload, unsupported-operation]
 
 
 @registry.register_signal(
